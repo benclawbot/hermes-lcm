@@ -34,6 +34,15 @@ LCM_GREP = {
                 ),
                 "default": "recency",
             },
+            "sessions": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": (
+                    "Optional list of additional session IDs to search beyond the current session. "
+                    "Omit or pass empty array to search only the active session. "
+                    "Useful for searching across all Telegram DMs or all sessions for a platform."
+                ),
+            },
         },
         "required": ["query"],
     },
@@ -150,5 +159,62 @@ LCM_EXPAND_QUERY = {
             },
         },
         "required": ["prompt"],
+    },
+}
+
+LCM_DB_SIZE = {
+    "name": "lcm_db_size",
+    "description": (
+        "Report the on-disk size of the LCM SQLite database and a per-session breakdown "
+        "of message and DAG node counts. Use this to monitor storage growth and decide "
+        "when to run lcm_prune_sessions."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+    },
+}
+
+LCM_EXPORT_SESSION = {
+    "name": "lcm_export_session",
+    "description": (
+        "Export all data for a specific session (messages and DAG nodes) as a JSON blob. "
+        "Use this to back up a session before deleting it with lcm_prune_sessions."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "session_id": {
+                "type": "string",
+                "description": "The session ID to export. Defaults to the current session if omitted.",
+            },
+        },
+        "required": [],
+    },
+}
+
+LCM_PRUNE_SESSIONS = {
+    "name": "lcm_prune_sessions",
+    "description": (
+        "Delete all data (messages and DAG nodes) for sessions older than a specified number of days. "
+        "Sessions matching ignore_session_patterns or stateless_session_patterns are skipped. "
+        "IMPORTANT: Export with lcm_export_session first. This operation is irreversible."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "older_than_days": {
+                "type": "integer",
+                "description": "Delete sessions with no messages in the last N days (default 30). Set to 0 to delete everything.",
+                "default": 30,
+            },
+            "dry_run": {
+                "type": "boolean",
+                "description": "If true, return what would be deleted without deleting anything (default true).",
+                "default": True,
+            },
+        },
+        "required": [],
     },
 }

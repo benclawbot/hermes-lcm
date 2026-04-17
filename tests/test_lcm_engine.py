@@ -1503,6 +1503,7 @@ class TestAssemblyGuardrails:
         config = LCMConfig(
             database_path=str(tmp_path / "lcm_guardrail_warn.db"),
             reserve_tokens_floor=100,
+            max_assembly_tokens=0,  # isolate reserve_tokens_floor behavior
         )
         instance = LCMEngine(config=config)
         instance.context_length = 100

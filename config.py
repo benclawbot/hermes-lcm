@@ -52,11 +52,11 @@ class LCMConfig:
     # Fraction of context window that triggers compaction (0.0–1.0)
     context_threshold: float = 0.75
     # Max condensation depth (-1 = unlimited, 0 = leaf only)
-    incremental_max_depth: int = 1
+    incremental_max_depth: int = -1
     # How many same-depth summaries trigger condensation
     condensation_fanin: int = 4
     # When enabled, leaf compaction may use a larger working chunk size based on backlog pressure
-    dynamic_leaf_chunk_enabled: bool = False
+    dynamic_leaf_chunk_enabled: bool = True
     # Upper bound for the working dynamic leaf chunk threshold
     dynamic_leaf_chunk_max: int = 40_000
     # When enabled, suppress follow-on condensation after a leaf pass unless
@@ -79,8 +79,9 @@ class LCMConfig:
     l3_truncate_tokens: int = 512
 
     # -- Assembly guardrails ---
-    # Hard cap for the assembled active context (0 = disabled)
-    max_assembly_tokens: int = 0
+    # Hard cap for the assembled active context (0 = disabled).
+    # ~60 % of a 128 K-context window; prevents unbounded growth when condensation is suppressed.
+    max_assembly_tokens: int = 80_000
     # Reserve this many tokens from the model context window before assembly
     # (0 = disabled). Effective cap becomes context_length - reserve_tokens_floor.
     reserve_tokens_floor: int = 0

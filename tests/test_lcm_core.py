@@ -29,7 +29,7 @@ class TestConfig:
         assert c.leaf_chunk_tokens == 20_000
         assert c.context_threshold == 0.75
         assert c.condensation_fanin == 4
-        assert c.dynamic_leaf_chunk_enabled is False
+        assert c.dynamic_leaf_chunk_enabled is True  # Feature #6: enabled by default
         assert c.dynamic_leaf_chunk_max == 40_000
         assert c.cache_friendly_condensation_enabled is False
         assert c.cache_friendly_min_debt_groups == 2
@@ -47,6 +47,10 @@ class TestConfig:
         assert c.expansion_model == ""
         assert c.summary_timeout_ms == 60_000
         assert c.expansion_timeout_ms == 120_000
+        assert c.incremental_max_depth == -1  # Feature #5: unlimited depth by default
+        assert c.max_assembly_tokens == 80_000  # Feature #4: safety cap
+        assert c.reserve_tokens_floor == 0
+        assert c.new_session_retain_depth == 2
 
     def test_from_env(self, monkeypatch):
         monkeypatch.setenv("LCM_FRESH_TAIL_COUNT", "32")
@@ -95,7 +99,7 @@ class TestConfig:
         assert c.fresh_tail_count == 64
         assert c.leaf_chunk_tokens == 20_000
         assert c.context_threshold == 0.75
-        assert c.max_assembly_tokens == 0
+        assert c.max_assembly_tokens == 80_000  # Feature #4: falls back to new default
         assert c.reserve_tokens_floor == 0
 
 
