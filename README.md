@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.png" alt="HERMES-LCM" width="800">
+  <img src="assets/project-house-hero.webp" alt="HERMES-LCM" width="800">
 </p>
 
 [![CI](https://github.com/stephenschoettler/hermes-lcm/actions/workflows/ci.yml/badge.svg)](https://github.com/stephenschoettler/hermes-lcm/actions/workflows/ci.yml)
